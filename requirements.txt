@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+torch
+pillow
+requests
+streamlit
+ultralytics
+opencv-python-headless

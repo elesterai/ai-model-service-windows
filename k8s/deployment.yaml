@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-model-deployment
+  labels:
+    app: ai-model-service
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ai-model-service
+  template:
+    metadata:
+      labels:
+        app: ai-model-service
+    spec:
+      containers:
+      - name: ai-model-container
+        image: ai-model-service:v1
+        # 如果是本地測試 (如 Minikube/Docker Desktop)，請確保 ImagePullPolicy 設定正確
+        # 若使用本地 build 的 image，設為 Never 或 IfNotPresent
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        - containerPort: 8501
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+          limits:
+            cpu: "1000m"
+            memory: "1Gi"
+            # 關鍵設定：請求 1 顆 GPU
+            nvidia.com/gpu: 1
